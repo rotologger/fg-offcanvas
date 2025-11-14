@@ -1,0 +1,112 @@
+// general styles
+body.no-scroll {
+	overflow: hidden;
+}
+
+// hamburger
+.hamburger {
+	position: fixed;
+	right: 1.5rem;
+	top: 2rem;
+	cursor: pointer;
+	width: 24px;
+	height: 24px;
+	transition: all 0.25s ease;
+	z-index: 45;
+	border: none;
+	background-color: transparent;
+
+	&:before {
+		content: "";
+		display: block;
+		width: 40px;
+		height: 40px;
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -24px);
+	}
+
+	.top,
+	.middle,
+	.bottom {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 24px;
+		height: 2px;
+		background-color: #555;
+		transform: rotate(0deg);
+		transition: all 0.5s ease;
+	}
+
+	.middle {
+		transform: translateY(7px);
+	}
+
+	.bottom {
+		transform: translateY(14px);
+	}
+
+	&.open {
+		transform: rotate(90deg);
+
+		.top {
+			transform: rotate(45deg) translateY(6px) translateX(6px);
+			background-color: #fff;
+		}
+
+		.middle {
+			display: none;
+		}
+
+		.bottom {
+			transform: rotate(-45deg) translateY(6px) translateX(-6px);
+			background-color: #fff;
+		}
+	}
+}
+
+// offcanvas
+.wp-block-create-block-fg-offcanvas {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 40;
+	transition: transform 0.5s ease;
+	overflow: hidden;
+
+	&.top {
+		transform: translateY(0);
+
+		&.hidden {
+			transform: translateY(-100%);
+		}
+	}
+
+	&.right {
+		transform: translateX(0);
+
+		&.hidden {
+			transform: translateX(100%);
+		}
+	}
+
+	&.bottom {
+		transform: translateY(0);
+
+		&.hidden {
+			transform: translateY(100%);
+		}
+	}
+
+	&.left {
+		transform: translateX(0);
+
+		&.hidden {
+			transform: translateX(-100%);
+		}
+	}
+}

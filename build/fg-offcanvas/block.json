@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "create-block/fg-offcanvas",
+  "version": "1.0",
+  "title": "FG Offcanvas",
+  "category": "widgets",
+  "icon": "block-default",
+  "description": "An area that slides from outside of the screen and normally used to display menus on mobile devices is used.",
+  "supports": {
+    "html": false,
+    "color": {
+      "text": true,
+      "background": true
+    }
+  },
+  "attributes": {
+    "animateIn": {
+      "type": "string",
+      "enum": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "default": "right"
+    }
+  },
+  "textdomain": "fg-offcanvas",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js"
+}
